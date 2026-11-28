@@ -8,6 +8,7 @@ import com.example.blog.repository.PostRepository;
 import com.example.blog.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.security.access.AccessDeniedException;
+import com.example.blog.exception.ResourceNotFoundException;
 
 
 import java.time.LocalDateTime; //日時を扱うためのJavaの標準クラス。
@@ -45,7 +46,7 @@ public class PostService {
 	//1件取得
 	public Post findById(Long id) {
 		return postRepository.findById(id) //postRepository.findById(id)は、JpaRepositoryが最初から持っている機能。ただし戻り値はPostではなくOptional<Post>という「値があるかもしれないし、ないかもしれない箱」型で返ってきます。
-			.orElseThrow(() -> new RuntimeException("記事が見つかりません: id=" + id)); //.orElseThrow(...) — 「もし中身が空だったら（＝該当idの記事がなければ）、例外を投げる」という意味。存在しないidを指定された時に備えたエラーハンドリングです。
+			.orElseThrow(() -> new ResourceNotFoundException("記事が見つかりません: id=" + id)); //.orElseThrow(...) — 「もし中身が空だったら（＝該当idの記事がなければ）、例外を投げる」という意味。存在しないidを指定された時に備えたエラーハンドリングです。
 	}
 	
 	//閲覧用の1件取得（下書きは、投稿者本人と管理者だけ）

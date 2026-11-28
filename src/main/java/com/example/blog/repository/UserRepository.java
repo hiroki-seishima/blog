@@ -8,7 +8,7 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByUsername(String username);
     
-    
+    boolean existsByUsername(String username);
     // Optionalの中身
     // .isPresent() 　   中身があるかの確認
     // .get			　　 中身を強制的に取り出す（空だとエラーになるため注意がいる）
