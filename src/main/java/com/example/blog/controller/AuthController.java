@@ -4,6 +4,7 @@ package com.example.blog.controller; //Authentication（認証）
 import com.example.blog.entity.User;
 import com.example.blog.service.AuthService;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -16,13 +17,13 @@ public class AuthController {
 	}
 	
 	@PostMapping("/register")
-	public UserResponse register(@RequestBody AuthRequest req) {
+	public UserResponse register(@Valid @RequestBody RegisterRequest req) {
 		User user = authService.register(req.getUsername(), req.getPassword());
 		return UserResponse.from(user);
 	}
 	
 	@PostMapping("/login")
-	public TokenResponse login(@RequestBody AuthRequest req ) {
+	public TokenResponse login(@Valid @RequestBody AuthRequest req ) {
 		String token = authService.login(req.getUsername(),req.getPassword());
 		return new TokenResponse(token);
 	}

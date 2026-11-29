@@ -2,7 +2,7 @@ package com.example.blog.exception;
 
 import java.time.LocalDateTime;
 
-public class ErrorResponse {
+public class ErrorResponse {  //返す内容の入れ物
 	private final LocalDateTime timestamp = LocalDateTime.now();
 	private final int status;
 	private final String error;
