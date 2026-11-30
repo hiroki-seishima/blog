@@ -22,6 +22,12 @@ public interface PostRepository extends JpaRepository<Post, Long> {  //JpaReposi
 //	findByTitleContaining(String keyword);               // タイトルに部分一致
 //	findByCreatedAtAfter(LocalDateTime date);            // 指定日時より後の記事
 //	findByStatusAndTitleContaining(PostStatus status, String keyword); // 複数条件
+	
+	List<Post> findByAuthorUsernameOrderByCreatedAtDesc(String username);
+	// findBy 検索する
+	// AuthorUsername author(User)の、usernameで絞る
+	// OrderByCreatedAtDesc 作成日時の新しい順に並べる
+	
 }
 
 

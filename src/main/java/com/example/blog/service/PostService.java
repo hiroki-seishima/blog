@@ -43,6 +43,11 @@ public class PostService {
 		return postRepository.findByStatus(PostStatus.PUBLISHED); 
 	}
 	
+	//自分の記事の一覧（下書きも含む）
+	public List<Post> findMine(String username) { //誰の記事を探すかは、リクエストで受け取らず、トークンから取ったユーザー名で決まります。他人のユーザー名を指定して、その人の下書きを覗くと言うのができない仕様
+		return postRepository.findByAuthorUsernameOrderByCreatedAtDesc(username);
+	}
+	
 	//1件取得
 	public Post findById(Long id) {
 		return postRepository.findById(id) //postRepository.findById(id)は、JpaRepositoryが最初から持っている機能。ただし戻り値はPostではなくOptional<Post>という「値があるかもしれないし、ないかもしれない箱」型で返ってきます。

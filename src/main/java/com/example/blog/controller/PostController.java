@@ -52,6 +52,12 @@ public class PostController {
 	public PostResponse publish(@PathVariable Long id,Authentication authentication) {
 		return PostResponse.from(postService.publish(id,authentication.getName()));
 	}
+	//自分の記事の一覧（下書きも含む）
+	@GetMapping("/mine") // Springは、固定の文字列(/mine)を、パターン(/{id})より優先して選びます。/api/posts/mineは、mine()に届き、/api/posts/1はこれまで通りgetByIdに届きます。 
+	public List<PostResponse> mine(Authentication authentication) {
+		return postService.findMine(authentication.getName()).stream().map(PostResponse::from).toList();
+	}
+	
 	// @GetMapping -> データを取得（一覧・詳細）
 	// @PostMapping -> データを新規作成する
 	// @PutMapping -> データを更新する
