@@ -28,6 +28,7 @@ public class SecurityConfig {
 			.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) //Spring Securityがセッションを作成・利用しないよう設定
 			.headers(h -> h.frameOptions(f -> f.sameOrigin())) //自分のサイト内からのiframe表示を許可
 			.authorizeHttpRequests(auth -> auth
+				.requestMatchers("/", "/index.html", "/css/**", "/js/**", "/favicon.ico").permitAll() //画面のファイル（HTML・CSS・JavaScript）は誰でも読めるようにする
 				.requestMatchers("/api/auth/**", "/h2-console/**","/error").permitAll() //指定URLは誰でもアクセスできるよう設定。認証APIとH2データベースコンソール、エラーページ
 				.requestMatchers(HttpMethod.GET, "/api/posts").permitAll() //指定URLは誰でもアクセスできるよう設定。GETのページのapi/postsのページは誰でも許可。
 				.anyRequest().authenticated()) //それ以外のURLは認証済みユーザーのみアクセスできる設定。
